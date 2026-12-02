@@ -1,0 +1,16 @@
+name: Restore sparse images
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        size: [16, 64, 128]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare recovered contents and allocation
+        run: python3 compare.py --size-mib ${{ matrix.size }} | tee "$GITHUB_STEP_SUMMARY"
+        shell: bash
